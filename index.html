@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>మనబడి IR క్యాలిక్యులేటర్</title>
+<meta name="claude:search" content="Telugu salary calculator for Andhra Pradesh teachers and employees showing gross salary with and without Interim Relief (IR). Choose basic pay, DA, IR and HRA percentages and see both totals, the increase, and a comparison of IR rates. Dark green chalkboard look with the teacher's photo at the top.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;800&family=Ramabhadra&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1f1a);--ink:light-dark(#12302a,#e9f3ee);--soft:light-dark(#4c655f,#a9c2ba);--line:light-dark(#c9d8d2,#2f4a42);--field:light-dark(#fff,#142b25);--pick:light-dark(#00463c,#e6f5c8);--pickink:light-dark(#fff,#00362e);--hot:light-dark(#b8321f,#ff9a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Telugu",Inter,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:680px;margin:auto;padding:0 18px}
+h1{font:400 46px/1.25 Ramabhadra,"Noto Sans Telugu",sans-serif;margin:0}
+h2{font-size:21px;line-height:1.4;margin:0 0 12px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#00463c;color:#fff;padding:20px 0 24px}
+header p{margin:0;color:#e6f5c8}
+.who{display:flex;align-items:center;gap:16px}.who img{flex:none;border-radius:50%;border:3px solid #e6f5c8;object-fit:cover}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;border-top:1px solid #ffffff40;padding-top:14px}
+.sum span{display:block;font-size:14px;color:#d3e6dd}
+.sum b{font-size:27px;line-height:1.3;font-weight:800;white-space:nowrap}
+.gain{background:#e6f5c8;color:#00362e;border-radius:10px;padding:10px 14px;margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline}
+.gain b{font-size:24px;font-weight:800}
+</style>
+<header><div class="in">
+<div class="who"><img src="data:image/jpeg;base64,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" alt="కొల్లి తాతబాబు" width="92" height="92"><div><h1>మనబడి</h1>
+<p>IR క్యాలిక్యులేటర్: IR తో, IR లేకుండా జీతం</p></div></div>
+<div class="sum">
+<div><span>IR లేకుండా</span><b id="t0"></b></div>
+<div><span>IR తో</span><b id="t1"></b></div>
+</div>
+<div class="gain" aria-live="polite"><span>నెలకు పెరుగుదల</span><b id="diff"></b><span id="pct"></span></div>
+</div></header>
+
+<style>
+main section{padding:26px 0 4px}
+.f{margin-bottom:20px}
+.f>label,.f>.lb{display:block;font-weight:600;margin-bottom:6px}
+.f small,.note{font-size:14px;color:var(--soft)}
+select,input[type=number]{width:100%;height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font-size:18px;font-weight:600}
+.step{display:grid;grid-template-columns:48px 1fr 48px;gap:8px}
+.step button,.chips button{height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);font-weight:600;padding:0}
+.step button{font-size:24px}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.chips button[aria-pressed=true]{background:var(--pick);color:var(--pickink);border-color:var(--pick)}
+.own{display:flex;align-items:center;gap:10px;margin-top:8px}.own input{width:120px}
+.f>.ck{font-weight:400;margin:0;display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:10px}.ck input{width:22px;height:22px;flex:none;accent-color:#00806b}
+</style>
+<main class="in">
+<section>
+<h2>మీ వివరాలు ఎంచుకోండి</h2>
+<div class="f"><label for="basic">మూల వేతనం (Basic Pay)</label>
+<div class="step"><button id="dn" aria-label="ఒక ఇంక్రిమెంట్ తగ్గించు">−</button><select id="basic"></select><button id="up" aria-label="ఒక ఇంక్రిమెంట్ పెంచు">+</button></div>
+<div class="own" id="obox" hidden><label for="own">మొత్తం ₹</label><input type="number" id="own" inputmode="numeric" min="0" max="1000000" style="width:170px"></div></div>
+<div class="f"><label for="da">కరువు భత్యం (DA %)</label><input type="number" id="da" inputmode="decimal" min="0" max="200" step="0.01"></div>
+<div class="f"><div class="lb">మధ్యంతర భృతి (IR %)</div><div class="chips" id="irc"></div>
+<div class="own"><label for="ir">ఇతర IR %</label><input type="number" id="ir" inputmode="decimal" min="0" max="100" step="0.01"></div></div>
+<div class="f"><div class="lb">ఇంటి అద్దె భత్యం (HRA %)</div><div class="chips" id="hrc"></div>
+<label class="ck"><input type="checkbox" id="cap"><span>HRA గరిష్ఠ పరిమితి వర్తింపజేయి<br><small id="capn"></small></span></label></div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:15px}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--soft);font-weight:600}
+.tot td{font-weight:800;font-size:17px;color:var(--hot);border-bottom:3px double var(--hot)}
+.now td{background:light-dark(#e6f5c8,#23483d);font-weight:800}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 10px;border-radius:10px;border:0;background:#00463c;color:#fff;font-weight:600;text-decoration:none;line-height:1.4}
+.alt{background:#e6f5c8;color:#00362e}
+</style>
+<section>
+<h2>జీతం వివరాలు</h2>
+<table><thead><tr><th>అంశం</th><th>IR లేకుండా</th><th>IR తో</th></tr></thead><tbody id="slip"></tbody></table>
+<div class="acts"><a class="btn" id="wa" target="_blank" rel="noopener">వాట్సాప్‌లో పంపండి</a><button class="btn alt" id="cp">వివరాలు కాపీ చేయండి</button></div>
+</section>
+<section>
+<h2>ఏ IR కి ఎంత పెరుగుతుంది?</h2>
+<table><thead><tr><th>IR</th><th>పెరుగుదల</th><th>మొత్తం జీతం</th></tr></thead><tbody id="cmp"></tbody></table>
+<p class="note">మొత్తం జీతం = Basic Pay + DA + IR + HRA. DA, IR, HRA ప్రతి ఒక్కటి Basic Pay పై శాతం, సమీప రూపాయికి సవరించినవి. IR శాతం ఊహించినది మాత్రమే; ప్రభుత్వ ఉత్తర్వు కాదు. కోతలు (deductions) ఇందులో లేవు.</p>
+</section>
+</main>
+<style>
+footer{background:#00463c;color:#fff;margin-top:26px;padding:24px 0 30px;text-align:center}
+footer .btn{margin-bottom:10px;background:#e6f5c8;color:#00362e}footer p{margin:14px 0 0}
+</style>
+<footer><div class="in">
+<a class="btn" href="https://whatsapp.com/channel/0029Vb7Tn9NDjiOm6ZIwEm0u" target="_blank" rel="noopener">వాట్సాప్ ఛానల్లో చేరండి</a>
+<a class="btn" href="https://youtube.com/@jahnavikolli7351" target="_blank" rel="noopener">యూట్యూబ్ ఛానల్ సబ్‌స్క్రైబ్ చేసుకోండి</a>
+<p>ఈ యాప్ ఉపాధ్యాయుడు కొల్లి తాతబాబుచే డిజైన్ చేయబడినది</p>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i), KEY='manabadi-ir';
+// AP RPS 2022 master scale: [increment, times]
+const inc=[600,660,720,780,850,920,990,1080,1170,1260,1350,1460,1580,1700,1830,1960,2090,2240,2390,2540,2700,2890,3100,3320].map(x=>[x,3]).concat([[3610,4],[3900,4],[4210,2]]);
+const stages=[20000]; for(const [a,n] of inc) for(let i=0;i<n;i++) stages.push(stages.at(-1)+a);
+const caps={10:11000,12:13000,16:17000,24:25000}, IRS=[10,15,20,25,30], HRS=[10,12,16,20,24];
+let S={basic:20000,other:false,da:41.86,ir:20,hra:16,cap:true};
+const rs=n=>'₹ '+n.toLocaleString('en-IN');
+const num=(e,max)=>Math.min(max,Math.max(0,parseFloat(e.value)||0));
+const part=(b,p)=>Math.round(b*p/100+1e-7);
+function calc(ir){
+  const b=S.basic, da=part(b,S.da), i=part(b,ir); let h=part(b,S.hra);
+  if(S.cap&&caps[S.hra]) h=Math.min(h,caps[S.hra]);
+  const t0=b+da+h; return {b,da,i,h,t0,t1:t0+i,p:t0?(i/t0*100).toFixed(2):'0.00'};
+}
+function text(){const r=calc(S.ir);return `మనబడి IR క్యాలిక్యులేటర్\nBasic Pay: ${rs(r.b)}\nDA @ ${S.da}%: ${rs(r.da)}\nHRA @ ${S.hra}%: ${rs(r.h)}\nIR @ ${S.ir}%: ${rs(r.i)}\nIR లేకుండా: ${rs(r.t0)}\nIR తో: ${rs(r.t1)}\nపెరుగుదల: ${rs(r.i)} (${r.p}%)`}
+function draw(){
+  const r=calc(S.ir);
+  $('t0').textContent=rs(r.t0);$('t1').textContent=rs(r.t1);$('diff').textContent='+ '+rs(r.i);$('pct').textContent=r.p+'% ఎక్కువ';
+  $('slip').innerHTML=[['Basic Pay',r.b,r.b],[`DA @ ${S.da}%`,r.da,r.da],[`IR @ ${S.ir}%`,null,r.i],[`HRA @ ${S.hra}%`,r.h,r.h],['మొత్తం జీతం',r.t0,r.t1]].map((x,k)=>`<tr${k==4?' class="tot"':''}><td>${x[0]}</td><td>${x[1]===null?'–':rs(x[1])}</td><td>${rs(x[2])}</td></tr>`).join('');
+  const all=[...new Set([...IRS,S.ir])].filter(x=>x>0).sort((a,b)=>a-b);
+  $('cmp').innerHTML=all.map(x=>{const c=calc(x);return `<tr${x===S.ir?' class="now"':''}><td>${x}%</td><td>+ ${rs(c.i)}</td><td>${rs(c.t1)}</td></tr>`}).join('');
+  for(const [id,v] of [['irc',S.ir],['hrc',S.hra]]) for(const b of $(id).children) b.setAttribute('aria-pressed',+b.dataset.v===v);
+  $('capn').textContent=caps[S.hra]?`${S.hra}% HRA కి గరిష్ఠం ${rs(caps[S.hra])}`:`${S.hra}% HRA కి పరిమితి వర్తించదు`;
+  $('obox').hidden=!S.other;$('dn').disabled=$('up').disabled=S.other;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(text());
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+  window.claude?.hot?.snapshot?.(()=>S);
+}
+function fill(){$('basic').value=S.other?'x':S.basic;$('own').value=S.basic;$('da').value=S.da;$('ir').value=S.ir;$('cap').checked=S.cap}
+$('basic').innerHTML=stages.map(s=>`<option value="${s}">${rs(s)}</option>`).join('')+'<option value="x">ఇతర మొత్తం</option>';
+$('irc').innerHTML=IRS.map(v=>`<button data-v="${v}">${v}%</button>`).join('');
+$('hrc').innerHTML=HRS.map(v=>`<button data-v="${v}">${v}%</button>`).join('');
+$('basic').onchange=e=>{S.other=e.target.value==='x';if(!S.other)S.basic=+e.target.value;$('own').value=S.basic;draw()};
+$('own').oninput=e=>{S.basic=Math.round(num(e.target,1000000));draw()};
+const move=d=>{const i=stages.indexOf(S.basic)+d;if(stages[i]){S.basic=stages[i];fill();draw()}};
+$('dn').onclick=()=>move(-1);$('up').onclick=()=>move(1);
+$('da').oninput=e=>{S.da=num(e.target,200);draw()};
+$('ir').oninput=e=>{S.ir=num(e.target,100);draw()};
+$('irc').onclick=e=>{const v=e.target.dataset.v;if(v){S.ir=+v;fill();draw()}};
+$('hrc').onclick=e=>{const v=e.target.dataset.v;if(v){S.hra=+v;draw()}};
+$('cap').onchange=e=>{S.cap=e.target.checked;draw()};
+$('cp').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(text())}catch{ok=false}
+  $('cp').textContent=ok?'కాపీ అయింది':'కాపీ కాలేదు';setTimeout(()=>$('cp').textContent='వివరాలు కాపీ చేయండి',1800)};
+function start(d){
+  if(!d||!d.basic){try{d=JSON.parse(localStorage.getItem(KEY))}catch{}}
+  if(d&&typeof d==='object') for(const k in S) if(typeof d[k]===typeof S[k]) S[k]=d[k];
+  if(!S.other&&!stages.includes(S.basic)) S.basic=20000;
+  fill();draw();
+}
+if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
