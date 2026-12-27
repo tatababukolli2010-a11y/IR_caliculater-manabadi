@@ -25,6 +25,7 @@ button{cursor:pointer}
 <style>
 header{background:#00463c;color:#fff;padding:20px 0 24px}
 header p{margin:0;color:#e6f5c8}
+.users small{display:block;font-size:14px;color:#d3e6dd}.users{margin-top:12px;text-align:center}.users b{color:#fff;font-size:20px;font-weight:800}
 .who{display:flex;align-items:center;gap:16px}.who img{flex:none;border-radius:50%;border:3px solid #e6f5c8;object-fit:cover}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;border-top:1px solid #ffffff40;padding-top:14px}
 .sum span{display:block;font-size:14px;color:#d3e6dd}
@@ -40,6 +41,7 @@ header p{margin:0;color:#e6f5c8}
 <div><span>IR తో</span><b id="t1"></b></div>
 </div>
 <div class="gain" aria-live="polite"><span>నెలకు పెరుగుదల</span><b id="diff"></b><span id="pct"></span></div>
+<p class="users" id="users">ఇప్పటివరకు ఈ యాప్‌ను వాడినవారు: <b id="ucount">…</b><small id="unote" hidden></small></p>
 </div></header>
 
 <style>
@@ -151,6 +153,24 @@ function start(d){
   if(!S.other&&!stages.includes(S.basic)) S.basic=20000;
   fill();draw();
 }
+// వినియోగదారుల లెక్క: ఒక ఫోన్/బ్రౌజర్‌ను ఒకసారే లెక్కిస్తుంది (Abacus ఉచిత కౌంటర్)
+async function users(){
+  const api='https://abacus.jasoncameron.dev/', id='/manabadi-tatababu/ir-calculator-users', mark='manabadi-ir-counted';
+  const ask=async op=>{const q=await fetch(api+op+id);if(!q.ok)throw q.status;return (await q.json()).value};
+  let first=false; try{first=!localStorage.getItem(mark)}catch{}
+  try{
+    let n;
+    if(first) n=await ask('hit');
+    else try{n=await ask('get')}catch(e){if(e!==404)throw e;n=await ask('hit')}
+    if(!Number.isFinite(n)) throw 0;
+    $('ucount').textContent=n.toLocaleString('en-IN');
+    try{localStorage.setItem(mark,'1')}catch{}
+  }catch{
+    $('ucount').textContent='–';$('unote').hidden=false;
+    $('unote').textContent=navigator.onLine===false?'ఇంటర్నెట్ లేదు. కనెక్ట్ అయ్యాక మళ్ళీ తెరవండి.':'ఇక్కడ లెక్క అందలేదు. యాప్‌ను వెబ్ లింక్ ద్వారా Chrome లో తెరవండి.';
+  }
+}
+users();
 if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
 }
 </script>
